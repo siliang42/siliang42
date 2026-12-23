@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Johnny / 四两 — Vibe Coder · Forward Deployed Engineer</title>
+<meta name="description" content="Johnny / 四两 — Forward Deployed Engineer and vibe coder. I embed with your team and deliver complete, working solutions end to end.">
+<meta name="theme-color" content="#06070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234f7cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306070d'/%3E%3Cpath d='M32 8 8 32l24 24 24-24Z' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='url(%23g)'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var mode = localStorage.getItem('sj-theme') || 'auto';
+    var dark = mode === 'dark' || (mode === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    document.documentElement.dataset.mode = mode;
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --maxw: 1120px;
+    --radius: 18px;
+    --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #06070d;
+    --bg-soft: #0a0c18;
+    --surface: rgba(255, 255, 255, 0.035);
+    --surface-2: rgba(255, 255, 255, 0.055);
+    --card-bg: rgba(10, 13, 24, 0.74);
+    --card-bg-hover: rgba(14, 18, 32, 0.86);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #eef1f8;
+    --muted: #98a1b6;
+    --faint: #6b7489;
+    --accent: #7c9cff;
+    --accent-2: #22d3ee;
+    --accent-3: #a78bfa;
+    --accent-contrast: #06070d;
+    --glow-1: rgba(79, 124, 255, 0.28);
+    --glow-2: rgba(34, 211, 238, 0.16);
+    --glow-3: rgba(167, 139, 250, 0.18);
+    --grid: rgba(255, 255, 255, 0.035);
+    --nav-bg: rgba(6, 7, 13, 0.62);
+    --card-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    --fx-core-a: #4f7cff;
+    --fx-core-b: #22d3ee;
+    --fx-wire: #8aa4ff;
+    --fx-wire-opacity: 0.3;
+    --fx-point-a: #7da2ff;
+    --fx-point-b: #c4b5fd;
+    --fx-point-opacity: 0.95;
+    --fx-ring: #38bdf8;
+    --fx-ring-opacity: 0.38;
+    --fx-shell: #05070f;
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f3f5fb;
+    --bg-soft: #e9edf7;
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-2: rgba(255, 255, 255, 0.9);
+    --card-bg: rgba(255, 255, 255, 0.84);
+    --card-bg-hover: rgba(255, 255, 255, 0.95);
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --text: #0b1020;
+    --muted: #4d5870;
+    --faint: #77829a;
+    --accent: #3b5bdb;
+    --accent-2: #0891b2;
+    --accent-3: #7c3aed;
+    --accent-contrast: #ffffff;
+    --glow-1: rgba(59, 91, 219, 0.18);
+    --glow-2: rgba(8, 145, 178, 0.13);
+    --glow-3: rgba(124, 58, 237, 0.12);
+    --grid: rgba(15, 23, 42, 0.045);
+    --nav-bg: rgba(243, 245, 251, 0.72);
+    --card-shadow: 0 18px 44px rgba(30, 41, 90, 0.1);
+    --fx-core-a: #3b5bdb;
+    --fx-core-b: #0891b2;
+    --fx-wire: #4c6ef5;
+    --fx-wire-opacity: 0.24;
+    --fx-point-a: #3b5bdb;
+    --fx-point-b: #7c3aed;
+    --fx-point-opacity: 0.72;
+    --fx-ring: #0e7490;
+    --fx-ring-opacity: 0.34;
+    --fx-shell: #eef2fb;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+
+  /* Ambient background layers */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 55% at 12% 8%, var(--glow-1), transparent 62%),
+      radial-gradient(48% 46% at 88% 18%, var(--glow-3), transparent 64%),
+      radial-gradient(52% 50% at 70% 85%, var(--glow-2), transparent 66%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+    transition: background 0.5s ease;
+  }
+  .bg-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 20%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 35%, #000 20%, transparent 78%);
+  }
+  #fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    display: block;
+    will-change: opacity;
+  }
+  .no-webgl #fx { display: none; }
+  .no-webgl .bg-layer::before {
+    content: "";
+    position: absolute;
+    right: 8%;
+    top: 22%;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, var(--fx-core-b), var(--fx-core-a) 45%, transparent 70%);
+    filter: blur(48px);
+    opacity: 0.5;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: var(--nav-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s ease, background-color 0.5s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+  .brand small {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .nav-links a {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--border-strong); }
+  .theme-toggle svg { width: 14px; height: 14px; flex: none; }
+
+  /* Layout */
+  main { position: relative; z-index: 2; }
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 116px 0 72px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: 32px;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    backdrop-filter: blur(10px);
+  }
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 12px var(--accent-2);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  .hero h1 {
+    margin: 22px 0 18px;
+    max-width: 620px;
+    font-size: clamp(36px, 4.9vw, 58px);
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  .grad {
+    background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 48%, var(--accent-3) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lede {
+    margin: 0;
+    max-width: 560px;
+    font-size: clamp(16px, 1.55vw, 18.5px);
+    color: var(--muted);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 22px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    color: var(--accent-contrast);
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    box-shadow: 0 10px 30px var(--glow-1);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 38px var(--glow-1); }
+  .btn-ghost {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 40px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--faint);
+  }
+  .hero-meta span strong { color: var(--muted); font-weight: 600; }
+
+  /* 3D stage hint (right column keeps grid space on desktop) */
+  .stage-space { min-height: 420px; }
+
+  /* Sections */
+  section.block {
+    position: relative;
+    padding: 96px 0;
+  }
+  .section-head { max-width: 680px; margin-bottom: 44px; }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .kicker::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.7;
+  }
+  .section-head h2 {
+    margin: 14px 0 12px;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+    font-weight: 750;
+  }
+  .section-head p { margin: 0; color: var(--muted); font-size: 16px; }
+
+  /* Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .card {
+    position: relative;
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: transform 0.3s var(--transition), border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent 30%, color-mix(in srgb, var(--accent) 45%, transparent) 60%, transparent 85%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+  .card:hover::before { opacity: 1; }
+  .card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent-2) 16%, transparent));
+    border: 1px solid var(--border);
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .card-icon svg { width: 20px; height: 20px; }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 18.5px;
+    letter-spacing: -0.015em;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 14.8px; line-height: 1.65; }
+
+  /* Approach steps */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding: 26px 22px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: border-color 0.3s ease, transform 0.3s var(--transition);
+  }
+  .step:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-2);
+    letter-spacing: 0.08em;
+  }
+  .step h3 { margin: 12px 0 8px; font-size: 17.5px; letter-spacing: -0.01em; }
+  .step p { margin: 0; color: var(--muted); font-size: 14.2px; line-height: 1.62; }
+
+  /* Quant */
+  .quant-lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 28px;
+  }
+  .quant-lead p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+  }
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .subhead {
+    margin: 44px 0 18px;
+    font-size: 13px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+  a.project {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: transform 0.3s var(--transition), border-color 0.3s ease, background-color 0.3s ease;
+  }
+  a.project:hover { transform: translateY(-4px); border-color: var(--border-strong); background: var(--card-bg-hover); }
+  .project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .project h3 { margin: 0; font-size: 16.5px; font-family: var(--font-mono); font-weight: 600; letter-spacing: -0.01em; }
+  .project-arrow { color: var(--faint); transition: color 0.2s ease, transform 0.2s ease; }
+  a.project:hover .project-arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .project p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+  /* Contact */
+  .contact-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: center;
+    padding: clamp(28px, 4.5vw, 52px);
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(85% 120% at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      radial-gradient(70% 100% at 0% 100%, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 60%),
+      var(--card-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+  .contact-panel h2 {
+    margin: 12px 0 12px;
+    font-size: clamp(26px, 3.2vw, 38px);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .contact-panel p { margin: 0; color: var(--muted); max-width: 460px; }
+  .contact-actions { display: flex; flex-direction: column; gap: 12px; }
+  .wechat-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .wechat-label { display: flex; flex-direction: column; gap: 2px; }
+  .wechat-label span { font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.1em; }
+  .wechat-label strong { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.02em; }
+  .copy-btn {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+  .copy-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 2;
+    padding: 34px 0 44px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--faint);
+  }
+  .footer-inner a { color: var(--muted); transition: color 0.2s ease; }
+  .footer-inner a:hover { color: var(--text); }
+  .footer-links { display: flex; gap: 18px; }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s var(--transition), transform 0.7s var(--transition);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .eyebrow .dot { animation: none; }
+    .card:hover, .step:hover, a.project:hover, .btn-primary:hover { transform: none; }
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .stage-space { display: none; }
+    .hero { padding-top: 104px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .quant-lead { grid-template-columns: 1fr; }
+    .tag-row { justify-content: flex-start; }
+    .contact-panel { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 680px) {
+    .nav-inner { padding: 0 16px; gap: 10px; }
+    .nav-links a { display: none; }
+    .nav-links { margin-left: auto; }
+    .wrap { padding: 0 16px; }
+    section.block { padding: 70px 0; }
+    .grid-2, .steps, .projects { grid-template-columns: 1fr; }
+    .hero { min-height: auto; padding: 100px 0 40px; }
+    .hero-meta { gap: 12px 18px; }
+    .card { padding: 22px; }
+    .footer-inner { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-layer" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Johnny / 四两 — home">Johnny / 四两<small>FDE · Vibe Coder</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#deliver">What I deliver</a>
+      <a href="#approach">Approach</a>
+      <a href="#quant">Quant</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: follow system. Click to change">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <span id="theme-label">Auto</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="dot"></span>Vibe Coder · Forward Deployed Engineer</span>
+          <h1>I embed with your team, and <span class="grad">ship the whole solution.</span></h1>
+          <p class="lede">I learn how your business actually runs, then design, build, integrate and deploy complete solutions — not demos. AI agents accelerate the work; I stay accountable for what reaches production.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Let's build something</a>
+            <a class="btn btn-ghost" href="#deliver">What I deliver</a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Discovery</strong> → <strong>Build</strong> → <strong>Deploy</strong> → <strong>Handover</strong></span>
+            <span>WeChat <strong>obanie</strong></span>
+          </div>
+        </div>
+        <div class="stage-space" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="deliver">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">01 — What I deliver</span>
+        <h2>Complete solutions, end to end.</h2>
+        <p>One accountable engineer from the first conversation to a system running in production and owned by your team.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+          <h3>End-to-end solutions</h3>
+          <p>Problem discovery, design, build, integration, deployment and handover. You get one accountable owner, not a hand-off between teams.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+          <h3>Data &amp; integration</h3>
+          <p>Fragmented APIs, exports, schedules and third-party systems brought into one reliable, consistent view — and made to agree with each other.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 0-4 4v1a3 3 0 0 0 0 6v3a4 4 0 0 0 8 0v-3a3 3 0 0 0 0-6V7a4 4 0 0 0-4-4Z"/><path d="M12 8v8"/></svg></div>
+          <h3>AI-enabled workflows</h3>
+          <p>Agents and automation shaped around your operations, with human verification where it matters — not AI for its own sake.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Production readiness</h3>
+          <p>Clear architecture, tests, logging and documentation, so the system is easy to run, easy to maintain and easy to hand over.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="approach">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">02 — How I work</span>
+        <h2>Close to the problem. Fast to working software.</h2>
+        <p>Vibe coding is leveraging AI agents to move faster while keeping engineering judgment and accountability in human hands.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <span class="step-num">STEP 01</span>
+          <h3>Listen</h3>
+          <p>Embed with the people who own the problem. Start from the real workflow, not a technology checklist.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">STEP 02</span>
+          <h3>Prototype</h3>
+          <p>Ship a working version early and iterate on real feedback instead of long specifications.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">STEP 03</span>
+          <h3>Harden</h3>
+          <p>Sweat the edge cases — timestamps, identity, reconciliation — because that is where solutions usually fail.</p>
+        </article>
+        <article class="step reveal">
+          <span class="step-num">STEP 04</span>
+          <h3>Hand over</h3>
+          <p>Deliver clean architecture, docs and logs your team can own. Client details stay confidential.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="quant">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">03 — Financial quant · hobby</span>
+        <h2>Outside client work, I explore quantitative finance.</h2>
+      </div>
+      <div class="quant-lead reveal">
+        <p>Data integration, factor research, backtesting and evaluation — a long-running hobby that keeps me sharp on messy real-world data, look-ahead and survivorship bias, and knowing how much sample is really there.</p>
+        <div class="tag-row" aria-label="Topics">
+          <span class="tag">point-in-time data</span>
+          <span class="tag">factor research</span>
+          <span class="tag">backtesting</span>
+          <span class="tag">evaluation</span>
+        </div>
+      </div>
+      <div class="projects">
+        <a class="project reveal" href="https://github.com/siliang42/a-share-card" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>a-share-card</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Local-first A-share study cards — spaced repetition with live quotes.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/a-share-events-calendar" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>a-share-events-calendar</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Source-backed A-share event calendar for policy, macro, industry and company research.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/stock-calendar-skill" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>stock-calendar-skill</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>The same event-calendar data, packaged as a reusable agent skill.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/common-prosperity-lab" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>common-prosperity-lab</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Common Prosperity Lab — a community for quantitative methods, tools and reusable knowledge.</p>
+        </a>
+      </div>
+
+      <h3 class="subhead reveal">More public work</h3>
+      <div class="projects">
+        <a class="project reveal" href="https://github.com/siliang42/ipa-lab-48" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>ipa-lab-48</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>IPA 48 — 48 English phoneme cards with mouth diagrams, offline audio and a listening quiz.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/pinyin-lab-63" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>pinyin-lab-63</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Pinyin 63 — 63 Hanyu Pinyin cards with mouth diagrams, offline audio and a listening quiz.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/master-cleaner" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>master-cleaner</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Cross-platform disk cleaner &amp; optimizer with AI-era residue cleanup for macOS, Windows and Linux.</p>
+        </a>
+        <a class="project reveal" href="https://github.com/siliang42/awesome-esp32-30-days" target="_blank" rel="noopener">
+          <div class="project-top">
+            <h3>awesome-esp32-30-days</h3>
+            <svg class="project-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </div>
+          <p>Bilingual 30-day beginner hardware programming plan for ESP32.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-panel reveal">
+        <div>
+          <span class="kicker">04 — Contact</span>
+          <h2>Let's build something mutually valuable.</h2>
+          <p>If you have a problem worth solving — data, internal tools, AI workflows or a system that needs to actually ship — reach out. I'm happy to talk it through.</p>
+        </div>
+        <div class="contact-actions">
+          <div class="wechat-box">
+            <div class="wechat-label">
+              <span>WeChat</span>
+              <strong>obanie</strong>
+            </div>
+            <button class="copy-btn" id="copy-wechat" type="button" data-id="obanie">Copy ID</button>
+          </div>
+          <a class="btn btn-primary" href="https://github.com/siliang42" target="_blank" rel="noopener">GitHub · siliang42</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year">2026</span> Johnny / 四两 — Vibe Coder · Forward Deployed Engineer</span>
+    <span class="footer-links">
+      <a href="https://github.com/siliang42" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/siliang42/siliang42" target="_blank" rel="noopener">Source</a>
+    </span>
+  </div>
+</footer>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+
+/* ---------- Theme ---------- */
+let fx = null;
+const root = document.documentElement;
+const THEME_KEY = 'sj-theme';
+const themeToggle = document.getElementById('theme-toggle');
+const themeLabel = document.getElementById('theme-label');
+const themeIcon = document.getElementById('theme-icon');
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+const MODES = ['auto', 'dark', 'light'];
+const MODE_LABEL = { auto: 'Auto', dark: 'Dark', light: 'Light' };
+
+const ICONS = {
+  auto: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>',
+  light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+};
+
+function resolveTheme(mode) {
+  return mode === 'dark' || (mode === 'auto' && media.matches) ? 'dark' : 'light';
+}
+function applyTheme(mode, persist) {
+  const theme = resolveTheme(mode);
+  root.dataset.mode = mode;
+  root.dataset.theme = theme;
+  themeLabel.textContent = MODE_LABEL[mode];
+  themeIcon.innerHTML = ICONS[mode];
+  themeToggle.setAttribute('aria-label', `Theme: ${MODE_LABEL[mode]}${mode === 'auto' ? ' (follows system)' : ''}. Click to change`);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#06070d' : '#f3f5fb');
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+  }
+  if (fx && fx.setTheme) fx.setTheme(theme);
+}
+
+let currentMode = root.dataset.mode || 'auto';
+applyTheme(currentMode, false);
+
+themeToggle.addEventListener('click', () => {
+  currentMode = MODES[(MODES.indexOf(currentMode) + 1) % MODES.length];
+  applyTheme(currentMode, true);
+});
+media.addEventListener('change', () => {
+  if (root.dataset.mode === 'auto') applyTheme('auto', false);
+});
+
+/* ---------- Reveal on scroll ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const io = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('in'));
+}
+
+/* ---------- Nav scroll state ---------- */
+const nav = document.getElementById('nav');
+const fxCanvas = document.getElementById('fx');
+const onScroll = () => {
+  nav.classList.toggle('scrolled', window.scrollY > 8);
+  // Dim the 3D scene as it scrolls behind content so cards stay readable.
+  const vw = window.innerWidth;
+  const base = vw < 680 ? 0.42 : vw < 960 ? 0.7 : 1;
+  const progress = Math.min(Math.max(window.scrollY / Math.max(window.innerHeight * 0.85, 1), 0), 1);
+  fxCanvas.style.opacity = String(base * (1 - progress * 0.8));
+  fxCanvas.style.filter = progress > 0.02 ? `blur(${(progress * 5).toFixed(1)}px)` : 'none';
+};
+onScroll();
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll, { passive: true });
+
+/* ---------- Copy WeChat ---------- */
+const copyBtn = document.getElementById('copy-wechat');
+copyBtn.addEventListener('click', async () => {
+  const id = copyBtn.dataset.id;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(id);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = id;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyBtn.textContent = 'Copied ✓';
+  } catch (e) {
+    copyBtn.textContent = id;
+  }
+  setTimeout(() => { copyBtn.textContent = 'Copy ID'; }, 1800);
+});
+
+document.getElementById('year').textContent = String(new Date().getFullYear());
+
+/* ---------- Three.js scene ---------- */
+function readPalette() {
+  const cs = getComputedStyle(root);
+  const v = (name) => cs.getPropertyValue(name).trim();
+  return {
+    coreA: v('--fx-core-a'),
+    coreB: v('--fx-core-b'),
+    wire: v('--fx-wire'),
+    wireOpacity: parseFloat(v('--fx-wire-opacity')) || 0.3,
+    pointA: v('--fx-point-a'),
+    pointB: v('--fx-point-b'),
+    pointOpacity: parseFloat(v('--fx-point-opacity')) || 0.9,
+    ring: v('--fx-ring'),
+    ringOpacity: parseFloat(v('--fx-ring-opacity')) || 0.35,
+    shell: v('--fx-shell')
+  };
+}
+
+function initScene() {
+  const canvas = document.getElementById('fx');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    root.classList.add('no-webgl');
+    return null;
+  }
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0, 6.4);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const target = {
+    coreA: new THREE.Color(), coreB: new THREE.Color(),
+    wire: new THREE.Color(), wireOpacity: 0.3,
+    pointA: new THREE.Color(), pointB: new THREE.Color(), pointOpacity: 0.9,
+    ring: new THREE.Color(), ringOpacity: 0.35,
+    shell: new THREE.Color()
+  };
+  const cur = {
+    coreA: new THREE.Color(), coreB: new THREE.Color(),
+    wire: new THREE.Color(), wireOpacity: 0.3,
+    pointA: new THREE.Color(), pointB: new THREE.Color(), pointOpacity: 0.9,
+    ring: new THREE.Color(), ringOpacity: 0.35,
+    shell: new THREE.Color()
+  };
+
+  function snapToTarget() {
+    const p = readPalette();
+    target.coreA.set(p.coreA); target.coreB.set(p.coreB);
+    target.wire.set(p.wire); target.wireOpacity = p.wireOpacity;
+    target.pointA.set(p.pointA); target.pointB.set(p.pointB); target.pointOpacity = p.pointOpacity;
+    target.ring.set(p.ring); target.ringOpacity = p.ringOpacity;
+    target.shell.set(p.shell);
+  }
+  function copyTargetToCurrent() {
+    cur.coreA.copy(target.coreA); cur.coreB.copy(target.coreB);
+    cur.wire.copy(target.wire); cur.wireOpacity = target.wireOpacity;
+    cur.pointA.copy(target.pointA); cur.pointB.copy(target.pointB); cur.pointOpacity = target.pointOpacity;
+    cur.ring.copy(target.ring); cur.ringOpacity = target.ringOpacity;
+    cur.shell.copy(target.shell);
+  }
+
+  /* ----- Core: displaced icosahedron with fresnel shader ----- */
+  const NOISE = `
+    vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}
+    vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+    vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}
+    float snoise(vec3 v){
+      const vec2 C=vec2(1.0/6.0,1.0/3.0);
+      const vec4 D=vec4(0.0,0.5,1.0,2.0);
+      vec3 i=floor(v+dot(v,C.yyy));
+      vec3 x0=v-i+dot(i,C.xxx);
+      vec3 g=step(x0.yzx,x0.xyz);
+      vec3 l=1.0-g;
+      vec3 i1=min(g.xyz,l.zxy);
+      vec3 i2=max(g.xyz,l.zxy);
+      vec3 x1=x0-i1+C.xxx;
+      vec3 x2=x0-i2+C.yyy;
+      vec3 x3=x0-D.yyy;
+      i=mod289(i);
+      vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));
+      float n_=0.142857142857;
+      vec3 ns=n_*D.wyz-D.xzx;
+      vec4 j=p-49.0*floor(p*ns.z*ns.z);
+      vec4 x_=floor(j*ns.z);
+      vec4 y_=floor(j-7.0*x_);
+      vec4 x=x_*ns.x+ns.yyyy;
+      vec4 y=y_*ns.x+ns.yyyy;
+      vec4 h=1.0-abs(x)-abs(y);
+      vec4 b0=vec4(x.xy,y.xy);
+      vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.0+1.0;
+      vec4 s1=floor(b1)*2.0+1.0;
+      vec4 sh=-step(h,vec4(0.0));
+      vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;
+      vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x);
+      vec3 p1=vec3(a0.zw,h.y);
+      vec3 p2=vec3(a1.xy,h.z);
+      vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));
+      p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+      vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0);
+      m=m*m;
+      return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
+    }
+  `;
+
+  const coreUniforms = {
+    uTime: { value: 0 },
+    uAmp: { value: 0.42 },
+    uColorA: { value: cur.coreA },
+    uColorB: { value: cur.coreB },
+    uOpacity: { value: 1.0 }
+  };
+
+  const coreMat = new THREE.ShaderMaterial({
+    uniforms: coreUniforms,
+    transparent: true,
+    depthWrite: false,
+    vertexShader: NOISE + `
+      uniform float uTime;
+      uniform float uAmp;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      varying float vNoise;
+      void main() {
+        vec3 pos = position;
+        float n1 = snoise(pos * 1.35 + vec3(0.0, 0.0, uTime * 0.16));
+        float n2 = snoise(pos * 2.9 - vec3(uTime * 0.1, 0.0, 0.0));
+        float disp = n1 * 0.62 + n2 * 0.2;
+        pos += normal * disp * uAmp;
+        vNoise = disp;
+        vNormal = normalize(normalMatrix * normal);
+        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
+        vViewPos = mv.xyz;
+        gl_Position = projectionMatrix * mv;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      uniform float uOpacity;
+      varying vec3 vNormal;
+      varying vec3 vViewPos;
+      varying float vNoise;
+      void main() {
+        vec3 viewDir = normalize(-vViewPos);
+        float fresnel = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 2.4);
+        float mixV = smoothstep(-0.55, 0.55, vNoise);
+        vec3 col = mix(uColorA, uColorB, mixV);
+        col = mix(col * 0.42, col, fresnel);
+        col += uColorB * fresnel * 0.85;
+        float alpha = clamp(0.34 + fresnel * 0.72, 0.0, 1.0) * uOpacity;
+        gl_FragColor = vec4(col, alpha);
+      }
+    `
+  });
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.42, 28), coreMat);
+  group.add(core);
+
+  /* ----- Wireframe shell ----- */
+  const shellMat = new THREE.LineBasicMaterial({
+    color: cur.wire,
+    transparent: true,
+    opacity: cur.wireOpacity,
+    depthWrite: false
+  });
+  const shell = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.12, 1)),
+    shellMat
+  );
+  group.add(shell);
+
+  /* ----- Orbit rings ----- */
+  const ringMats = [];
+  const rings = [];
+  const ringSpecs = [
+    { radius: 2.62, tiltX: 1.15, tiltZ: 0.35, speed: 0.12 },
+    { radius: 2.95, tiltX: -0.9, tiltZ: 0.6, speed: -0.09 },
+    { radius: 3.28, tiltX: 0.35, tiltZ: -1.1, speed: 0.07 }
+  ];
+  for (const spec of ringSpecs) {
+    const pts = [];
+    const seg = 160;
+    for (let i = 0; i <= seg; i++) {
+      const a = (i / seg) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(a) * spec.radius, 0, Math.sin(a) * spec.radius));
+    }
+    const mat = new THREE.LineBasicMaterial({ color: cur.ring, transparent: true, opacity: cur.ringOpacity, depthWrite: false });
+    ringMats.push(mat);
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    line.rotation.x = spec.tiltX;
+    line.rotation.z = spec.tiltZ;
+    line.userData = spec;
+    group.add(line);
+    rings.push(line);
+  }
+
+  /* ----- Particle field ----- */
+  const COUNT = 2200;
+  const positions = new Float32Array(COUNT * 3);
+  const scales = new Float32Array(COUNT);
+  const seeds = new Float32Array(COUNT);
+  for (let i = 0; i < COUNT; i++) {
+    const r = 2.6 + Math.pow(Math.random(), 0.72) * 6.2;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = r * Math.cos(phi) * 0.82;
+    positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    scales[i] = 0.45 + Math.random() * 1.35;
+    seeds[i] = Math.random();
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  pGeo.setAttribute('aScale', new THREE.BufferAttribute(scales, 1));
+  pGeo.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 1));
+
+  const pointUniforms = {
+    uTime: { value: 0 },
+    uSize: { value: 3.2 },
+    uColorA: { value: cur.pointA },
+    uColorB: { value: cur.pointB },
+    uOpacity: { value: cur.pointOpacity }
+  };
+  const pointMat = new THREE.ShaderMaterial({
+    uniforms: pointUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `
+      attribute float aScale;
+      attribute float aSeed;
+      uniform float uTime;
+      uniform float uSize;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
+      varying float vAlpha;
+      varying vec3 vColor;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float tw = 0.62 + 0.38 * sin(uTime * 0.75 + aSeed * 6.2831);
+        gl_PointSize = uSize * aScale * tw * (1.0 / max(-mv.z, 0.6)) * 12.0;
+        vAlpha = tw;
+        vColor = mix(uColorA, uColorB, fract(aSeed * 7.31));
+      }
+    `,
+    fragmentShader: `
+      uniform float uOpacity;
+      varying float vAlpha;
+      varying vec3 vColor;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        float a = smoothstep(0.5, 0.05, d);
+        gl_FragColor = vec4(vColor, a * a * vAlpha * uOpacity);
+      }
+    `
+  });
+  const points = new THREE.Points(pGeo, pointMat);
+  group.add(points);
+
+  /* ----- Depth backdrop shell to keep cover behind/over content readable ----- */
+  // (CSS handles readability; no heavy post-processing so mobile stays smooth.)
+
+  let width = 1, height = 1;
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+
+    const desktop = width >= 960;
+    if (desktop) {
+      group.position.set(1.82, 0.05, 0);
+      group.scale.setScalar(0.92);
+      camera.position.z = 6.4;
+      pointUniforms.uSize.value = 3.4;
+    } else if (width >= 680) {
+      group.position.set(1.95, -0.15, 0);
+      group.scale.setScalar(0.88);
+      camera.position.z = 7.8;
+      pointUniforms.uSize.value = 2.8;
+    } else {
+      group.position.set(1.45, 0.55, 0);
+      group.scale.setScalar(0.78);
+      camera.position.z = 9.4;
+      pointUniforms.uSize.value = 2.4;
+    }
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  /* ----- Interaction ----- */
+  const pointer = { x: 0, y: 0 };
+  const smooth = { x: 0, y: 0 };
+  window.addEventListener('pointermove', (e) => {
+    pointer.x = (e.clientX / Math.max(width, 1)) * 2 - 1;
+    pointer.y = (e.clientY / Math.max(height, 1)) * 2 - 1;
+  }, { passive: true });
+  window.addEventListener('pointerleave', () => { pointer.x = 0; pointer.y = 0; });
+
+  /* ----- Theme sync (smoothly interpolates colors) ----- */
+  snapToTarget();
+  copyTargetToCurrent();
+
+  const api = {
+    setTheme() {
+      snapToTarget();
+      if (reduced) {
+        copyTargetToCurrent();
+        applyColors();
+        renderer.render(scene, camera);
+      }
+    }
+  };
+
+  function applyColors() {
+    coreUniforms.uColorA.value.copy(cur.coreA);
+    coreUniforms.uColorB.value.copy(cur.coreB);
+    shellMat.color.copy(cur.wire);
+    shellMat.opacity = cur.wireOpacity;
+    for (const mat of ringMats) {
+      mat.color.copy(cur.ring);
+      mat.opacity = cur.ringOpacity;
+    }
+    pointUniforms.uColorA.value.copy(cur.pointA);
+    pointUniforms.uColorB.value.copy(cur.pointB);
+    pointUniforms.uOpacity.value = cur.pointOpacity;
+    // Dark mode: additive glow. Light mode: standard alpha blend so ink stays visible on light bg.
+    const wantAdditive = root.dataset.theme === 'dark';
+    const blending = wantAdditive ? THREE.AdditiveBlending : THREE.NormalBlending;
+    if (pointMat.blending !== blending) {
+      pointMat.blending = blending;
+      pointMat.needsUpdate = true;
+    }
+  }
+  applyColors();
+
+  /* ----- Render loop ----- */
+  let raf = 0;
+  let last = performance.now();
+  let elapsed = 0;
+  let running = false;
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    elapsed += dt;
+
+    // ease colors toward theme target
+    const k = reduced ? 1 : Math.min(dt * 4.2, 1);
+    cur.coreA.lerp(target.coreA, k);
+    cur.coreB.lerp(target.coreB, k);
+    cur.wire.lerp(target.wire, k);
+    cur.wireOpacity += (target.wireOpacity - cur.wireOpacity) * k;
+    cur.pointA.lerp(target.pointA, k);
+    cur.pointB.lerp(target.pointB, k);
+    cur.pointOpacity += (target.pointOpacity - cur.pointOpacity) * k;
+    cur.ring.lerp(target.ring, k);
+    cur.ringOpacity += (target.ringOpacity - cur.ringOpacity) * k;
+
+    smooth.x += (pointer.x - smooth.x) * Math.min(dt * 5, 1);
+    smooth.y += (pointer.y - smooth.y) * Math.min(dt * 5, 1);
+
+    if (!reduced) {
+      coreUniforms.uTime.value = elapsed;
+      pointUniforms.uTime.value = elapsed;
+
+      core.rotation.y = elapsed * 0.14;
+      core.rotation.x = Math.sin(elapsed * 0.22) * 0.14;
+
+      shell.rotation.y = -elapsed * 0.08;
+      shell.rotation.x = elapsed * 0.05;
+
+      for (const line of rings) {
+        line.rotation.y = elapsed * line.userData.speed;
+        line.rotation.x = line.userData.tiltX + Math.sin(elapsed * 0.2 + line.userData.radius) * 0.08;
+      }
+
+      points.rotation.y = elapsed * 0.025;
+
+      group.rotation.y = smooth.x * 0.28;
+      group.rotation.x = smooth.y * 0.16;
+      camera.position.x = smooth.x * 0.28;
+      camera.position.y = -smooth.y * 0.2;
+      camera.lookAt(0, 0, 0);
+    }
+
+    applyColors();
+    renderer.render(scene, camera);
+  }
+
+  function start() {
+    if (running || reduced) return;
+    running = true;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else start();
+  });
+
+  if (reduced) {
+    applyColors();
+    renderer.render(scene, camera);
+  } else {
+    start();
+  }
+
+  return api;
+}
+
+try {
+  fx = initScene();
+  // Keep palette in sync when theme changes (initial call happened before fx existed).
+  if (fx) fx.setTheme();
+} catch (e) {
+  root.classList.add('no-webgl');
+  fx = null;
+}
+</script>
+</body>
+</html>
