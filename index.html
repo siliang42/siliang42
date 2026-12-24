@@ -60,6 +60,13 @@
     --fx-ring: #38bdf8;
     --fx-ring-opacity: 0.38;
     --fx-shell: #05070f;
+    --fx-aurora-a: #7de3c4;
+    --fx-aurora-b: #55bfd1;
+    --fx-aurora-c: #7b8ee8;
+    --fx-aurora-d: #b08ce8;
+    --fx-aurora-gold: #e6cf9c;
+    --fx-aurora-opacity: 1.0;
+    --fx-bloom: 0.55;
   }
 
   :root[data-theme="light"] {
@@ -95,6 +102,13 @@
     --fx-ring: #0e7490;
     --fx-ring-opacity: 0.34;
     --fx-shell: #eef2fb;
+    --fx-aurora-a: #35a890;
+    --fx-aurora-b: #2b8bb0;
+    --fx-aurora-c: #5a6bdc;
+    --fx-aurora-d: #8569da;
+    --fx-aurora-gold: #c49f58;
+    --fx-aurora-opacity: 0.3;
+    --fx-bloom: 0.15;
   }
 
   * { box-sizing: border-box; }
@@ -161,6 +175,20 @@
     filter: blur(48px);
     opacity: 0.5;
   }
+  /* Fine film grain over the WebGL layer: softens gradients and adds depth */
+  .fx-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.17;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    transition: opacity 0.5s ease;
+  }
+  :root[data-theme="light"] .fx-grain { opacity: 0.08; mix-blend-mode: multiply; }
+  .no-webgl .fx-grain { display: none; }
 
   /* Navigation */
   .nav {
@@ -642,6 +670,7 @@
 <body>
 <div class="bg-layer" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<div class="fx-grain" aria-hidden="true"></div>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -979,7 +1008,14 @@ function readPalette() {
     pointOpacity: parseFloat(v('--fx-point-opacity')) || 0.9,
     ring: v('--fx-ring'),
     ringOpacity: parseFloat(v('--fx-ring-opacity')) || 0.35,
-    shell: v('--fx-shell')
+    shell: v('--fx-shell'),
+    auroraA: v('--fx-aurora-a'),
+    auroraB: v('--fx-aurora-b'),
+    auroraC: v('--fx-aurora-c'),
+    auroraD: v('--fx-aurora-d'),
+    auroraGold: v('--fx-aurora-gold'),
+    auroraOpacity: parseFloat(v('--fx-aurora-opacity')) || 0,
+    bloom: parseFloat(v('--fx-bloom')) || 0
   };
 }
 
@@ -989,7 +1025,7 @@ function initScene() {
 
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: reduced });
   } catch (e) {
     root.classList.add('no-webgl');
     return null;
@@ -1009,14 +1045,20 @@ function initScene() {
     wire: new THREE.Color(), wireOpacity: 0.3,
     pointA: new THREE.Color(), pointB: new THREE.Color(), pointOpacity: 0.9,
     ring: new THREE.Color(), ringOpacity: 0.35,
-    shell: new THREE.Color()
+    shell: new THREE.Color(),
+    auroraA: new THREE.Color(), auroraB: new THREE.Color(), auroraC: new THREE.Color(),
+    auroraD: new THREE.Color(), auroraGold: new THREE.Color(),
+    auroraOpacity: 0, bloom: 0
   };
   const cur = {
     coreA: new THREE.Color(), coreB: new THREE.Color(),
     wire: new THREE.Color(), wireOpacity: 0.3,
     pointA: new THREE.Color(), pointB: new THREE.Color(), pointOpacity: 0.9,
     ring: new THREE.Color(), ringOpacity: 0.35,
-    shell: new THREE.Color()
+    shell: new THREE.Color(),
+    auroraA: new THREE.Color(), auroraB: new THREE.Color(), auroraC: new THREE.Color(),
+    auroraD: new THREE.Color(), auroraGold: new THREE.Color(),
+    auroraOpacity: 0, bloom: 0
   };
 
   function snapToTarget() {
@@ -1026,6 +1068,9 @@ function initScene() {
     target.pointA.set(p.pointA); target.pointB.set(p.pointB); target.pointOpacity = p.pointOpacity;
     target.ring.set(p.ring); target.ringOpacity = p.ringOpacity;
     target.shell.set(p.shell);
+    target.auroraA.set(p.auroraA); target.auroraB.set(p.auroraB); target.auroraC.set(p.auroraC);
+    target.auroraD.set(p.auroraD); target.auroraGold.set(p.auroraGold);
+    target.auroraOpacity = p.auroraOpacity; target.bloom = p.bloom;
   }
   function copyTargetToCurrent() {
     cur.coreA.copy(target.coreA); cur.coreB.copy(target.coreB);
@@ -1033,6 +1078,9 @@ function initScene() {
     cur.pointA.copy(target.pointA); cur.pointB.copy(target.pointB); cur.pointOpacity = target.pointOpacity;
     cur.ring.copy(target.ring); cur.ringOpacity = target.ringOpacity;
     cur.shell.copy(target.shell);
+    cur.auroraA.copy(target.auroraA); cur.auroraB.copy(target.auroraB); cur.auroraC.copy(target.auroraC);
+    cur.auroraD.copy(target.auroraD); cur.auroraGold.copy(target.auroraGold);
+    cur.auroraOpacity = target.auroraOpacity; cur.bloom = target.bloom;
   }
 
   /* ----- Core: displaced icosahedron with fresnel shader ----- */
@@ -1237,10 +1285,227 @@ function initScene() {
   const points = new THREE.Points(pGeo, pointMat);
   group.add(points);
 
-  /* ----- Depth backdrop shell to keep cover behind/over content readable ----- */
-  // (CSS handles readability; no heavy post-processing so mobile stays smooth.)
+  /* ----- Aurora backdrop: soft spectral light fused behind the 3D core -----
+     Screen-space shader (gaussian-ray curtains, low saturation palette) drawn
+     behind the orb. Pointer parts the curtain; click sends a soft ripple;
+     press-and-hold warms the palette toward pale gold. */
+  const AURORA_FRAG = `
+    uniform float uTime;
+    uniform vec2  uPointer;   // ndc of pointer (y up)
+    uniform vec2  uOrb;       // orb centre in screen ndc
+    uniform vec3  uClick;     // xy in screen ndc, z = age (>= 9 inactive)
+    uniform float uOpen;      // 0..1 curtain parts near pointer
+    uniform float uWarm;      // 0..1 hold warms palette toward gold
+    uniform float uOpacity;
+    uniform float uGain;
+    uniform float uTextMask;  // 1 desktop: keep copy side calm; 0 mobile
+    uniform float uMode;      // 0 additive (dark) / 1 alpha wash (light)
+    uniform vec3  uColA, uColB, uColC, uColD, uColGold;
+    varying vec2 vUv;
+
+    float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float noise(vec2 p){
+      vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y);
+    }
+    float fbm(vec2 p){
+      float v = 0.0, a = 0.5;
+      for (int i = 0; i < 4; i++) { v += a * noise(p); p = vec2(p.x * 1.6 - p.y * 1.2, p.x * 1.2 + p.y * 1.6) + vec2(11.3, 7.9); a *= 0.5; }
+      return v;
+    }
+    vec3 auroraCol(float u){
+      u = fract(u);
+      float s = u * 4.0; float i = floor(s); float f = smoothstep(0.0, 1.0, fract(s));
+      vec3 c;
+      if (i < 0.5) c = mix(uColA, uColB, f);
+      else if (i < 1.5) c = mix(uColB, uColC, f);
+      else if (i < 2.5) c = mix(uColC, uColD, f);
+      else c = mix(uColD, uColA, f);
+      return mix(c, uColGold, clamp(uWarm, 0.0, 1.0) * 0.5);
+    }
+    // one curtain: bright hem (lower edge) with soft gaussian rays rising upward
+    vec3 curtain(vec2 q, float t, float cx, float hw, float hemY, float height, float seed, float spd, float hue, float openGap, float ripple){
+      float xe = (q.x - cx - 0.08 * (q.y - hemY)) / hw;
+      float lat = 1.0 - smoothstep(0.42, 1.0, abs(xe));
+      if (lat < 0.002) return vec3(0.0);
+      float x = xe * 2.6 + seed * 19.0;
+      float hem = hemY + 0.085 * sin(xe * 2.3 + t * 0.11 * spd + seed * 6.0) + 0.04 * sin(xe * 5.1 - t * 0.09 * spd + seed * 11.0);
+      float hN = fbm(vec2(x * 0.9 + seed * 3.0, t * 0.035 * spd + seed));
+      float r1 = noise(vec2(x * 7.0 + seed * 5.0, t * 0.2 * spd + xe * 0.6));
+      float r2 = noise(vec2(x * 19.0 - seed * 4.0, t * 0.31 * spd));
+      float ray = 1.85 * pow(0.5 + 0.5 * r1, 1.35) * (0.48 + 0.52 * r2);
+      float h = height * (0.55 + 0.55 * hN + 0.45 * r1);
+      float y = q.y - hem;
+      float below = smoothstep(-0.22, 0.015, y);
+      float body = exp(-max(y, 0.0) / max(h, 0.06) * 1.15) * ray;
+      float hemLine = exp(-pow((y - 0.01) / 0.045, 2.0)) * ray * 0.45;
+      float hu = hue + 0.07 * sin(xe * 2.0 + t * 0.07 + seed * 4.0) + 0.72 * clamp(y / max(h, 0.06), -0.12, 1.0);
+      vec3 c = auroraCol(hu);
+      float a = (body * 0.9 + hemLine) * below * lat * openGap * (1.0 + 0.55 * ripple);
+      return c * a;
+    }
+    void main(){
+      vec2 q = (vUv - 0.5) * 2.0;
+      float t = uTime;
+      float gapW = exp(-pow((q.x - uPointer.x) / 0.34, 2.0)) * exp(-pow((q.y - uPointer.y) / 0.95, 2.0));
+      float openGap = 1.0 - 0.62 * uOpen * gapW;
+      float rip = 0.0;
+      if (uClick.z < 2.6) {
+        float d = length((q - uClick.xy) * vec2(1.0, 1.12));
+        float r = uClick.z * 0.85;
+        float e = 1.0 - uClick.z / 2.6;
+        rip = exp(-pow((d - r) / 0.11, 2.0)) * e * e;
+      }
+      vec3 col = vec3(0.0);
+      col += curtain(q, t, uOrb.x + 0.02, 0.92, -0.5, 1.55, 0.13, 0.85, 0.02, openGap, rip);
+      col += curtain(q, t, uOrb.x - 0.3, 0.58, -0.5, 1.0, 0.71, 1.05, -0.02, openGap, rip) * 0.75;
+      col += curtain(q, t, uOrb.x + 0.36, 0.55, -0.58, 0.85, 0.37, 1.2, 0.09, openGap, rip) * 0.55;
+      col += curtain(q, t, -0.68, 0.8, -0.74, 0.85, 0.53, 0.72, 0.04, openGap, rip) * 0.4;
+      float hz = exp(-pow((q.x - uOrb.x) / 0.85, 2.0)) * exp(-pow((q.y - uOrb.y + 0.06) / 0.8, 2.0));
+      col += mix(uColB, uColC, 0.55) * hz * (0.05 + 0.05 * uWarm);
+      if (uClick.z < 2.6) col += auroraCol(0.43) * rip * 0.18 * openGap;
+      float calm = mix(0.1, 1.0, smoothstep(-0.38, 0.3, q.x));
+      col *= mix(1.0, calm, uTextMask);
+      col *= uGain * uOpacity;
+      if (uMode < 0.5) {
+        vec3 c = 1.0 - exp(-col * 1.15);
+        gl_FragColor = vec4(c, 0.0);
+      } else {
+        float m = max(col.r, max(col.g, col.b));
+        vec3 cc = m > 1e-4 ? col / m * min(m, 1.0) : vec3(0.0);
+        gl_FragColor = vec4(cc, clamp(m * 1.2, 0.0, 0.9));
+      }
+    }
+  `;
+  const auroraUniforms = {
+    uTime: { value: 0 },
+    uPointer: { value: new THREE.Vector2(0, 0) },
+    uOrb: { value: new THREE.Vector2(0.45, 0) },
+    uClick: { value: new THREE.Vector3(0, 0, 9) },
+    uOpen: { value: 0 },
+    uWarm: { value: 0 },
+    uOpacity: { value: 0 },
+    uGain: { value: 1.0 },
+    uTextMask: { value: 1 },
+    uMode: { value: 0 },
+    uColA: { value: cur.auroraA }, uColB: { value: cur.auroraB }, uColC: { value: cur.auroraC },
+    uColD: { value: cur.auroraD }, uColGold: { value: cur.auroraGold }
+  };
+  const auroraMat = new THREE.ShaderMaterial({
+    uniforms: auroraUniforms,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+    fragmentShader: AURORA_FRAG,
+    blending: THREE.CustomBlending
+  });
+  const auroraMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), auroraMat);
+  auroraMesh.frustumCulled = false;
+  auroraMesh.renderOrder = -10;
+  scene.add(auroraMesh);
+
+  let auroraDark = null;
+  function setAuroraBlend(dark) {
+    if (auroraDark === dark) return;
+    auroraDark = dark;
+    auroraUniforms.uMode.value = dark ? 0 : 1;
+    if (dark) {
+      // additive light, alpha untouched (keeps the canvas transparent over the CSS backdrop)
+      auroraMat.blending = THREE.CustomBlending;
+      auroraMat.blendEquation = THREE.AddEquation; auroraMat.blendEquationAlpha = THREE.AddEquation;
+      auroraMat.blendSrc = THREE.OneFactor; auroraMat.blendDst = THREE.OneFactor;
+      auroraMat.blendSrcAlpha = THREE.ZeroFactor; auroraMat.blendDstAlpha = THREE.OneFactor;
+    } else {
+      auroraMat.blending = THREE.NormalBlending;
+    }
+    auroraMat.needsUpdate = true;
+  }
+
+  /* ----- Minimal bloom: half-res scene -> bright pass -> 2x separable blur -> additive composite ----- */
+  const rtOpts = { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false, stencilBuffer: false };
+  const rtScene = new THREE.WebGLRenderTarget(64, 64, { ...rtOpts, depthBuffer: true });
+  const rtA = new THREE.WebGLRenderTarget(32, 32, rtOpts);
+  const rtB = new THREE.WebGLRenderTarget(32, 32, rtOpts);
+  const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quadScene = new THREE.Scene();
+  const quadMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+  quadMesh.frustumCulled = false;
+  quadScene.add(quadMesh);
+  const QUAD_VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+  const passMat = new THREE.ShaderMaterial({
+    uniforms: { tDiffuse: { value: null }, uTexel: { value: new THREE.Vector2() }, uMode: { value: 0 }, uThreshold: { value: 0.5 } },
+    depthTest: false, depthWrite: false,
+    vertexShader: QUAD_VERT,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform vec2 uTexel; uniform int uMode; uniform float uThreshold;
+      varying vec2 vUv;
+      vec3 samp(vec2 uv){ return texture2D(tDiffuse, vec2(uv.x, 1.0 - uv.y)).rgb; }
+      void main(){
+        if (uMode == 0) {
+          vec3 c = samp(vUv);
+          float l = max(c.r, max(c.g, c.b));
+          float w = smoothstep(uThreshold, uThreshold + 0.5, l);
+          gl_FragColor = vec4(c * w, 1.0);
+        } else {
+          vec3 c = samp(vUv) * 0.227027;
+          c += (samp(vUv + vec2(1.3846 * uTexel.x, 1.3846 * uTexel.y)) + samp(vUv - vec2(1.3846 * uTexel.x, 1.3846 * uTexel.y))) * 0.316216;
+          c += (samp(vUv + vec2(3.2308 * uTexel.x, 3.2308 * uTexel.y)) + samp(vUv - vec2(3.2308 * uTexel.x, 3.2308 * uTexel.y))) * 0.070270;
+          gl_FragColor = vec4(c, 1.0);
+        }
+      }`
+  });
+  const compMat = new THREE.ShaderMaterial({
+    uniforms: { tBloom: { value: null }, uStrength: { value: 0.8 } },
+    depthTest: false, depthWrite: false, transparent: true,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation,
+    blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor,
+    blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
+    vertexShader: QUAD_VERT,
+    fragmentShader: `
+      uniform sampler2D tBloom; uniform float uStrength; varying vec2 vUv;
+      void main(){ vec3 b = texture2D(tBloom, vec2(vUv.x, 1.0 - vUv.y)).rgb; gl_FragColor = vec4(b * uStrength, 0.0); }`
+  });
+  let bloomStrength = 0.8;
+  renderer.autoClear = false;
+
+  function renderFrame() {
+    renderer.setRenderTarget(null);
+    renderer.setClearColor(0x000000, 0);
+    renderer.clear();
+    renderer.render(scene, camera);
+    if (bloomStrength <= 0.01) return;
+    quadMesh.material = passMat;
+    // bright source at half resolution
+    renderer.setRenderTarget(rtScene);
+    renderer.clear();
+    renderer.render(scene, camera);
+    passMat.uniforms.uMode.value = 0;
+    passMat.uniforms.tDiffuse.value = rtScene.texture;
+    renderer.setRenderTarget(rtA);
+    renderer.render(quadScene, quadCam);
+    // separable gaussian blur, two iterations
+    passMat.uniforms.uMode.value = 1;
+    for (let i = 0; i < 2; i++) {
+      passMat.uniforms.tDiffuse.value = rtA.texture;
+      passMat.uniforms.uTexel.value.set(1 / rtA.width, 0);
+      renderer.setRenderTarget(rtB);
+      renderer.render(quadScene, quadCam);
+      passMat.uniforms.tDiffuse.value = rtB.texture;
+      passMat.uniforms.uTexel.value.set(0, 1 / rtB.height);
+      renderer.setRenderTarget(rtA);
+      renderer.render(quadScene, quadCam);
+    }
+    // additive glow over the canvas (alpha untouched)
+    compMat.uniforms.tBloom.value = rtA.texture;
+    compMat.uniforms.uStrength.value = bloomStrength;
+    quadMesh.material = compMat;
+    renderer.setRenderTarget(null);
+    renderer.render(quadScene, quadCam);
+  }
 
   let width = 1, height = 1;
+  let resizeArmed = false;
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
@@ -1266,6 +1531,17 @@ function initScene() {
       pointUniforms.uSize.value = 2.4;
     }
     camera.updateProjectionMatrix();
+    // aurora: anchor behind the orb, size bloom targets, calm the copy side on desktop
+    const halfH = Math.tan((42 * Math.PI / 180) / 2) * camera.position.z;
+    const halfW = halfH * (width / height);
+    auroraUniforms.uOrb.value.set(group.position.x / halfW, group.position.y / halfH);
+    auroraUniforms.uTextMask.value = desktop ? 1 : (width >= 680 ? 0.5 : 0.55);
+    const pr = renderer.getPixelRatio();
+    const bw = Math.max(8, Math.round(width * pr)), bh = Math.max(8, Math.round(height * pr));
+    rtScene.setSize(Math.max(4, Math.round(bw * 0.5)), Math.max(4, Math.round(bh * 0.5)));
+    const qw = Math.max(4, Math.round(bw * 0.25)), qh = Math.max(4, Math.round(bh * 0.25));
+    rtA.setSize(qw, qh); rtB.setSize(qw, qh);
+    if (reduced && resizeArmed) renderFrame();
   }
   resize();
   window.addEventListener('resize', resize);
@@ -1273,11 +1549,23 @@ function initScene() {
   /* ----- Interaction ----- */
   const pointer = { x: 0, y: 0 };
   const smooth = { x: 0, y: 0 };
+  let lastPtrAt = -10;
+  const click = { x: 0, y: 0, age: 9 };
+  let warmTarget = 0, warmCur = 0, openCur = 0;
   window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / Math.max(width, 1)) * 2 - 1;
     pointer.y = (e.clientY / Math.max(height, 1)) * 2 - 1;
+    lastPtrAt = performance.now();
   }, { passive: true });
   window.addEventListener('pointerleave', () => { pointer.x = 0; pointer.y = 0; });
+  window.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    click.x = (e.clientX / Math.max(width, 1)) * 2 - 1;
+    click.y = -((e.clientY / Math.max(height, 1)) * 2 - 1);
+    click.age = 0; warmTarget = 1; lastPtrAt = performance.now();
+  }, { passive: true });
+  window.addEventListener('pointerup', () => { warmTarget = 0; }, { passive: true });
+  window.addEventListener('pointercancel', () => { warmTarget = 0; }, { passive: true });
 
   /* ----- Theme sync (smoothly interpolates colors) ----- */
   snapToTarget();
@@ -1289,7 +1577,7 @@ function initScene() {
       if (reduced) {
         copyTargetToCurrent();
         applyColors();
-        renderer.render(scene, camera);
+        renderFrame();
       }
     }
   };
@@ -1313,6 +1601,16 @@ function initScene() {
       pointMat.blending = blending;
       pointMat.needsUpdate = true;
     }
+    // aurora + bloom follow the theme palette
+    auroraUniforms.uColA.value.copy(cur.auroraA);
+    auroraUniforms.uColB.value.copy(cur.auroraB);
+    auroraUniforms.uColC.value.copy(cur.auroraC);
+    auroraUniforms.uColD.value.copy(cur.auroraD);
+    auroraUniforms.uColGold.value.copy(cur.auroraGold);
+    auroraUniforms.uOpacity.value = cur.auroraOpacity;
+    auroraUniforms.uGain.value = wantAdditive ? 1.05 : 0.6;
+    bloomStrength = cur.bloom;
+    setAuroraBlend(wantAdditive);
   }
   applyColors();
 
@@ -1339,9 +1637,27 @@ function initScene() {
     cur.pointOpacity += (target.pointOpacity - cur.pointOpacity) * k;
     cur.ring.lerp(target.ring, k);
     cur.ringOpacity += (target.ringOpacity - cur.ringOpacity) * k;
+    cur.auroraA.lerp(target.auroraA, k);
+    cur.auroraB.lerp(target.auroraB, k);
+    cur.auroraC.lerp(target.auroraC, k);
+    cur.auroraD.lerp(target.auroraD, k);
+    cur.auroraGold.lerp(target.auroraGold, k);
+    cur.auroraOpacity += (target.auroraOpacity - cur.auroraOpacity) * k;
+    cur.bloom += (target.bloom - cur.bloom) * k;
 
     smooth.x += (pointer.x - smooth.x) * Math.min(dt * 5, 1);
     smooth.y += (pointer.y - smooth.y) * Math.min(dt * 5, 1);
+
+    // aurora interaction state
+    auroraUniforms.uTime.value = elapsed;
+    auroraUniforms.uPointer.value.set(smooth.x, -smooth.y);
+    const idle = (performance.now() - lastPtrAt) / 1000;
+    openCur += ((idle < 1.8 ? 0.85 : 0) - openCur) * Math.min(dt * 3.2, 1);
+    auroraUniforms.uOpen.value = openCur;
+    if (click.age < 9) { click.age += dt; if (click.age > 2.8) click.age = 9; }
+    auroraUniforms.uClick.value.set(click.x, click.y, click.age);
+    warmCur += (warmTarget - warmCur) * Math.min(dt * 2.4, 1);
+    auroraUniforms.uWarm.value = warmCur;
 
     if (!reduced) {
       coreUniforms.uTime.value = elapsed;
@@ -1368,7 +1684,7 @@ function initScene() {
     }
 
     applyColors();
-    renderer.render(scene, camera);
+    renderFrame();
   }
 
   function start() {
@@ -1388,8 +1704,11 @@ function initScene() {
   });
 
   if (reduced) {
+    elapsed = 14;
+    auroraUniforms.uTime.value = elapsed;
     applyColors();
-    renderer.render(scene, camera);
+    renderFrame();
+    resizeArmed = true;
   } else {
     start();
   }
